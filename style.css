@@ -325,7 +325,7 @@ a {
 }
 
 .about-intro {
-    font-size: calc(1rem + 8.5vw);
+    font-size: 1.5rem;
 }
 
 /* mobile menu */
