@@ -314,18 +314,14 @@ a {
 
 /* extra classes */
 .display-xl {
-  font-size: calc(3rem + 8.5vw);
+  font-size: calc(2rem + 8.5vw);
   font-weight: var(--heading-font-weight);
   letter-spacing: -0.06em;
   line-height: var(--heading-line-height);
 }
 
-#home .banner-title {
-  font-size: 72px;
-}
-
 .about-intro {
-    font-size: 48px;
+    font-size: 64px;
     line-height: 1.5;
 }
 
