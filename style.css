@@ -320,6 +320,10 @@ a {
   line-height: var(--heading-line-height);
 }
 
+#home .banner-title {
+  font-size: clamp(32px, 5vw, 60px);
+}
+
 /* mobile menu */
 /*----- Header Menu
 --------------------------------------------------------------*/
