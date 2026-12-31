@@ -321,7 +321,12 @@ a {
 }
 
 #home .banner-title {
-  font-size: clamp(32px, 5vw, 60px);
+  font-size: clamp(64px, 5vw, 60px);
+}
+
+.about-intro {
+    font-size: 32px;
+    line-height: 1.5;
 }
 
 /* mobile menu */
