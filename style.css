@@ -314,15 +314,18 @@ a {
 
 /* extra classes */
 .display-xl {
-  font-size: calc(2rem + 8.5vw);
+  font-size: calc(3rem + 8.5vw);
   font-weight: var(--heading-font-weight);
   letter-spacing: -0.06em;
   line-height: var(--heading-line-height);
 }
 
+#home .banner-title {
+    font-size: calc(2rem + 8.5vw);
+}
+
 .about-intro {
-    font-size: 64px;
-    line-height: 1.5;
+    font-size: calc(5rem + 8.5vw);
 }
 
 /* mobile menu */
