@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Wong Shi Qi</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f8f8f8; color: #24292d; font-family: Arial, sans-serif; }
+    a { color: inherit; }
+    .page { max-width: 1200px; margin: auto; padding: 28px 24px 64px; }
+    .back { display: inline-block; padding: 10px 0; text-decoration: none; }
+    .back:hover { text-decoration: underline; }
+    header { padding: 42px 0 24px; }
+    .eyebrow { color: #596167; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+    h1 { font-size: clamp(2.7rem, 7vw, 5rem); margin: 8px 0; letter-spacing: -.045em; }
+    header p { max-width: 620px; line-height: 1.6; }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 28px; }
+    button { font: inherit; cursor: pointer; border: 1px solid #aeb5ba; background: white; color: #24292d; padding: 10px 16px; border-radius: 4px; }
+    button[aria-pressed="true"], button:hover { background: #24292d; color: white; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
+    .card { background: white; border: 1px solid #e0e3e5; border-radius: 6px; overflow: hidden; }
+    .card[hidden] { display: none; }
+    .card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #e6e9ec; }
+    .card-info { padding: 18px; }
+    .category { color: #596167; font-size: .8rem; }
+    h2 { font-size: 1.35rem; margin: 8px 0; }
+    .card p { line-height: 1.5; margin: 8px 0; }
+    summary { cursor: pointer; font-weight: bold; padding: 8px 0; }
+    footer { margin-top: 48px; color: #596167; font-size: .85rem; }
+    :focus-visible { outline: 3px solid #2879bf; outline-offset: 3px; }
+    @media (max-width: 850px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .page { padding-inline: 16px; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="index.html#projects">← Back to homepage</a>
+    <header>
+      <div class="eyebrow">Wong Shi Qi · Portfolio</div>
+      <h1>Projects</h1>
+      <p>A collection of my work in game programming, art, illustration, and asset creation.</p>
+    </header>
+    <nav class="filters" aria-label="Filter projects">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="art" aria-pressed="false">Art &amp; Design</button>
+      <button type="button" data-filter="programming" aria-pressed="false">Programming</button>
+      <button type="button" data-filter="both" aria-pressed="false">Art &amp; Programming</button>
+    </nav>
+    <div class="grid">
+      <!-- Edit each title, image path, alt text, description and details.
+           Categories use art, programming or both in data-category. -->
+      <article class="card" data-category="art">
+        <img src="images/portfolio-thumbnail-1.jpg" alt="Placeholder for project 1">
+        <div class="card-info"><span class="category">Art &amp; Design</span><h2>Project 01</h2><p>Add a short description of your first art project.</p>
+          <details><summary>Project details</summary><p>Describe your role, tools and process here.</p></details></div>
+      </article>
+      <article class="card" data-category="art">
+        <img src="images/portfolio-thumbnail-2.jpg" alt="Placeholder for project 2">
+        <div class="card-info"><span class="category">Art &amp; Design</span><h2>Project 02</h2><p>Add a short description of your second art project.</p>
+          <details><summary>Project details</summary><p>Describe your role, tools and process here.</p></details></div>
+      </article>
+      <article class="card" data-category="art">
+        <img src="images/portfolio-thumbnail-3.jpg" alt="Placeholder for project 3">
+        <div class="card-info"><span class="category">Art &amp; Design</span><h2>Project 03</h2><p>Add a short description of your third art project.</p>
+          <details><summary>Project details</summary><p>Describe your role, tools and process here.</p></details></div>
+      </article>
+      <article class="card" data-category="art">
+        <img src="images/portfolio-thumbnail-4.jpg" alt="Placeholder for project 4">
+        <div class="card-info"><span class="category">Art &amp; Design</span><h2>Project 04</h2><p>Add a short description of your asset or illustration project.</p>
+          <details><summary>Project details</summary><p>Describe your role, tools and process here.</p></details></div>
+      </article>
+      <article class="card" data-category="programming">
+        <img src="images/portfolio-thumbnail-5.jpg" alt="Placeholder for project 5">
+        <div class="card-info"><span class="category">Programming</span><h2>Project 05</h2><p>Summarize the gameplay systems you programmed.</p>
+          <details><summary>Project details</summary><p>Describe the problem, your implementation and tools here.</p></details></div>
+      </article>
+      <article class="card" data-category="programming">
+        <img src="images/portfolio-thumbnail-6.jpg" alt="Placeholder for project 6">
+        <div class="card-info"><span class="category">Programming</span><h2>Project 06</h2><p>Summarize your second programming project.</p>
+          <details><summary>Project details</summary><p>Describe the problem, your implementation and tools here.</p></details></div>
+      </article>
+      <article class="card" data-category="both">
+        <img src="images/portfolio-thumbnail-7.jpg" alt="Placeholder for project 7">
+        <div class="card-info"><span class="category">Art &amp; Programming</span><h2>Project 07</h2><p>Explain how you contributed to both art and programming.</p>
+          <details><summary>Project details</summary><p>Describe your contributions, tools and results here.</p></details></div>
+      </article>
+    </div>
+    <footer>Template design by <a href="https://templatesjungle.com/">TemplatesJungle</a></footer>
+  </main>
+  <script>
+        const buttons = document.querySelectorAll('[data-filter]');
+        const cards = document.querySelectorAll('.card');
+
+        buttons.forEach(button => {
+          button.addEventListener('click', () => {
+            const filter = button.getAttribute('data-filter');
+
+            buttons.forEach(item => {
+              item.setAttribute('aria-pressed', String(item === button));
+            });
+
+            cards.forEach(card => {
+              const category = card.getAttribute('data-category');
+
+              const show =
+                filter === 'all' ||
+                category === filter ||
+                (category === 'both' &&
+                  (filter === 'art' || filter === 'programming'));
+
+              card.toggleAttribute('hidden', !show);
+            });
+          });
+        });
+  </script>
+</body>
+</html>
