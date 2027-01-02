@@ -1,216 +1,425 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Projects | Wong Shi Qi</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #f8f8f8; color: #24292d; font-family: Arial, sans-serif; }
-    a { color: inherit; }
-    .page { max-width: 1200px; margin: auto; padding: 28px 24px 64px; }
-    .back { display: inline-block; padding: 10px 0; text-decoration: none; }
-    .back:hover { text-decoration: underline; }
-    header { padding: 42px 0 24px; }
-    .eyebrow { color: #596167; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
-    h1 { font-size: clamp(2.7rem, 7vw, 5rem); margin: 8px 0; letter-spacing: -.045em; }
-    header p { max-width: 620px; line-height: 1.6; }
-    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 28px; }
-    button { font: inherit; cursor: pointer; border: 1px solid #aeb5ba; background: white; color: #24292d; padding: 10px 16px; border-radius: 4px; }
-    button[aria-pressed="true"], button:hover { background: #24292d; color: white; }
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
-    .card { background: white; border: 1px solid #e0e3e5; border-radius: 6px; overflow: hidden; }
-    .card[hidden] { display: none; }
-    .card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #e6e9ec; }
-    .card-info { padding: 18px; }
-    .category { color: #596167; font-size: .8rem; }
-    h2 { font-size: 1.35rem; margin: 8px 0; }
-    .card p { line-height: 1.5; margin: 8px 0; }
-    summary { cursor: pointer; font-weight: bold; padding: 8px 0; }
-    footer { margin-top: 48px; color: #596167; font-size: .85rem; }
-    :focus-visible { outline: 3px solid #2879bf; outline-offset: 3px; }
-    @media (max-width: 850px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .page { padding-inline: 16px; } }
-  </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Projects | Wong Shi Qi</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f8f8f8;
+            color: #24292d;
+            font-family: Arial, sans-serif;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .page {
+            max-width: 1200px;
+            margin: auto;
+            padding: 28px 24px 64px;
+        }
+
+        .back {
+            display: inline-block;
+            padding: 10px 0;
+            text-decoration: none;
+        }
+
+            .back:hover {
+                text-decoration: underline;
+            }
+
+        header {
+            padding: 34px 0 20px;
+        }
+
+        .eyebrow, .project-meta {
+            color: #596167;
+        }
+
+        .eyebrow {
+            font-size: .8rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: clamp(2.7rem, 7vw, 5rem);
+            margin: 8px 0;
+            letter-spacing: -.045em;
+        }
+
+        header p, dialog p, dialog li {
+            line-height: 1.6;
+        }
+
+        .sections {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 16px 0 36px;
+        }
+
+            .sections a {
+                background: white;
+                border: 1px solid #aeb5ba;
+                border-radius: 4px;
+                padding: 10px 16px;
+                text-decoration: none;
+            }
+
+                .sections a:hover {
+                    background: #24292d;
+                    color: white;
+                }
+
+        section {
+            margin: 32px 0 48px;
+            scroll-margin-top: 16px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 0;
+            border: 1px solid #dce0e3;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+        }
+
+            .project-card img, .art-card img {
+                display: block;
+                width: 100%;
+                aspect-ratio: 16 / 9;
+                object-fit: contain;
+                background: #e6e9ec;
+            }
+
+        .card-info {
+            display: block;
+            padding: 16px;
+        }
+
+            .card-info strong, .card-info small {
+                display: block;
+            }
+
+            .card-info strong {
+                font-size: 1.3rem;
+                margin-bottom: 5px;
+            }
+
+            .card-info small {
+                color: #596167;
+            }
+
+        .project-card:hover strong {
+            text-decoration: underline;
+        }
+
+        :focus-visible {
+            outline: 3px solid #2879bf;
+            outline-offset: 3px;
+        }
+
+        .art-card {
+            margin: 0;
+        }
+
+            .art-card figcaption {
+                padding: 10px 0;
+            }
+
+        dialog {
+            width: min(850px, 92vw);
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 0;
+            border-radius: 12px;
+            padding: 28px;
+            color: #24292d;
+            background: white;
+        }
+
+            dialog::backdrop {
+                background: rgba(0, 0, 0, .72);
+            }
+
+            dialog video {
+                display: block;
+                width: 100%;
+                border-radius: 8px;
+                background: #111;
+            }
+
+        #close-project {
+            float: right;
+            background: transparent;
+            border: 0;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        dialog h2 {
+            padding-right: 32px;
+        }
+
+        footer {
+            margin-top: 48px;
+            color: #596167;
+            font-size: .85rem;
+        }
+
+        @media (max-width: 850px) {
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 560px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page {
+                padding-inline: 16px;
+            }
+        }
+    </style>
 </head>
 <body>
-  <main class="page">
-    <a class="back" href="index.html#projects">← Back to homepage</a>
-    <header>
-      <div class="eyebrow">Wong Shi Qi · Portfolio</div>
-      <h1>Projects</h1>
-      <p>A collection of my work in game programming, art, illustration, and asset creation.</p>
-    </header>
-    <nav class="filters" aria-label="Filter projects">
-      <button type="button" data-filter="all" aria-pressed="true">All</button>
-      <button type="button" data-filter="art" aria-pressed="false">Art &amp; Design</button>
-      <button type="button" data-filter="programming" aria-pressed="false">Programming</button>
-      <!-- <button type="button" data-filter="both" aria-pressed="false">Art &amp; Programming</button> -->
-    </nav>
-    <div class="grid">
-        <!-- Edit each title, image path, alt text, description and details.
-         Categories use art, programming or both in data-category. -->
-        <article class="card" data-category="art">
-            <img src="images/Salty.png" alt="Salty Title Screen">
-            <div class="card-info">
-                <span class="category">Unreal Engine 5, PC, 3D</span><h2>Salty</h2>
-                <p>
-                A 3D puzzle-platformer following Salty’s journey to become the perfect seasoning for a bowl of soup. 
-                Rescue friends, solve puzzles, and dodge enemies along the way.
-                </p>
-                <details>
-                    <summary>My Contributions</summary>
-                    <ul>
-                        <li>Game design and environments.</li>
-                        <li>Character designs, models and animations</li>
-                        <li>Selected props models and textures</li>
-                    </ul>
-                </details>
+    <main class="page">
+        <a class="back" href="index.html#portfolio">← Back to homepage</a>
+        <header>
+            <div class="eyebrow">Wong Shi Qi · Portfolio</div>
+            <h1>Projects</h1>
+            <p>Explore my game projects and artworks.</p>
+        </header>
+        <nav class="sections" aria-label="Portfolio sections">
+            <a href="#game-projects">Game Projects</a>
+            <a href="#artworks">Artworks</a>
+        </nav>
+        <section id="game-projects">
+            <h2>Game Projects</h2>
+            <div class="grid">
+                <!-- Each card opens the template with the matching data-project name. -->
+                <button type="button" class="project-card" data-project="salty" aria-haspopup="dialog">
+                    <img src="images/Salty.png" alt="">
+                    <span class="card-info"><strong>Salty</strong><small>Unreal Engine 5, PC, 3D</small></span>
+                </button>
+                <button type="button" class="project-card" data-project="busy-reef" aria-haspopup="dialog">
+                    <img src="images/BusyReef.png" alt="">
+                    <span class="card-info"><strong>Busy Reef</strong><small>Unity, Mobile, 3D</small></span>
+                </button>
+                <button type="button" class="project-card" data-project="don-t-let-them-in" aria-haspopup="dialog">
+                    <img src="images/DontLetThemIn.png" alt="">
+                    <span class="card-info"><strong>Don't Let Them In</strong><small>Unity, PC, 3D</small></span>
+                </button>
+                <button type="button" class="project-card" data-project="drafu-angpow-rush" aria-haspopup="dialog">
+                    <img src="images/Drafu.png" alt="">
+                    <span class="card-info"><strong>Drafu: Angpow Rush</strong><small>Unity, Mobile, 2D</small></span>
+                </button>
+                <button type="button" class="project-card" data-project="escape-from-eternal-garden" aria-haspopup="dialog">
+                    <img src="images/EscapeFromEternalGarden.png" alt="">
+                    <span class="card-info"><strong>Escape From Eternal Garden</strong><small>Unity, PC, 3D</small></span>
+                </button>
+                <button type="button" class="project-card" data-project="see-me-fly" aria-haspopup="dialog">
+                    <img src="images/SeeMeFly.png" alt="">
+                    <span class="card-info"><strong>See Me Fly</strong><small>Unity, PC, 2D, PHP&amp;SQL</small></span>
+                </button>
+                <button type="button" class="project-card" data-project="bear-bear-with-me" aria-haspopup="dialog">
+                    <img src="images/BearBearWithMe.png" alt="">
+                    <span class="card-info"><strong>Bear Bear with Me</strong><small>OpenGL, Visual Studio, 2D</small></span>
+                </button>
+                <button type="button" class="project-card" data-project="what-can-i-do-for-your-stomach" aria-haspopup="dialog">
+                    <img src="images/WhatCanIDoForYourStomach.png" alt="">
+                    <span class="card-info"><strong>What Can I Do For Your Stomach</strong><small>Unity, PC, 2D</small></span>
+                </button>
             </div>
-        </article>
-        <article class="card" data-category="art">
-            <img src="images/BusyReef.png" alt="Busy Reef Title Screen">
-            <div class="card-info">
-                <span class="category">Unity, Mobile, 3D</span><h2>Busy Reef</h2>
-                <p>
-                A 3D mobile endless runner where players are chased by a powerful ocean current while dodging sea creatures 
-                with unique abilities.
-                </p>
-                <details>
-                    <summary>My Contributions</summary>
-                    <ul>
-                        <li>Game visual development</li>
-                        <li>3D models with Meshy AI.</li>
-                        <li>Custom shaders and characters' textures</li>
-                    </ul>
-                </details>
+        </section>
+        <section id="artworks">
+            <h2>Artworks</h2>
+            <div class="grid">
+                <!-- Add your 2D or 3D artworks here. Example
+                <figure class="art-card">
+                  <img src="images/artwork1.png" alt="Description of artwork">
+                  <figcaption>Artwork title · 3D Modelling</figcaption>
+                </figure>
+                -->
             </div>
-        </article>
-        <article class="card" data-category="programming">
-            <img src="images/DontLetThemIn.png" alt="Don't Let Them In Title Screen'">
-            <div class="card-info">
-                <span class="category">Unity, PC, 3D</span><h2>Don't Let Them In'</h2>
-                <p>
-                A psychological horror game set in a hotel where players must distinguish guests from human-eating imposters, 
-                repair electrical meters, and survive the night.
-                </p>
-                <details>
-                    <summary>My Contributions</summary>
-                    <ul>
-                        <li>Imposters' AI behaviour system</li>
-                        <li>Imposters' 3D models with Meshy AI</li>
-                    </ul>
-                </details>
-            </div>
-        </article>
-        <article class="card" data-category="art">
-            <img src="images/Drafu.png" alt="Drafu Title Screen">
-            <div class="card-info">
-                <span class="category">Unity, Mobile, 2D</span><h2>Drafu: Angpow Rush</h2>
-                <p>
-                A 2D mobile endless runner where Yang and Drafu collect magical angpows to restore Chinese New Year. Collect 
-                angpows to unlock stages and story cutscenes leading to the defeat of Nian Shou.
-                </p>
-                <details>
-                    <summary>My Contributions</summary>
-                    <ul>
-                        <li>Game design and visual development</li>
-                        <li>Game assets and cutscences</li>
-                    </ul>
-                </details>
-            </div>
-        </article>
-        <article class="card" data-category="programming">
-            <img src="images/EscapeFromEternalGarden.png" alt="Escape from Eternal Garden Title Screen">
-            <div class="card-info">
-                <span class="category">Unity, PC, 3D</span><h2>Escape From Eternal Garden</h2>
-                <p>
-                An atmospheric escape game where players must solve four puzzles before time runs out.
-                </p>
-                <details>
-                    <summary>My Contributions</summary>
-                    <ul>
-                        <li>Inventory, interaction &amp; time system</li>
-                        <li>Flower arranging puzzle system</li>
-                    </ul>
-                </details>
-            </div>
-        </article>
-        <article class="card" data-category="programming">
-            <img src="images/SeeMeFly.png" alt="See Me Fly Title Screen">
-            <div class="card-info">
-                <span class="category">Unity, PC, 2D, PHP&amp;SQL</span><h2>See Me Fly</h2>
-                <p>
-                A 2D game inspired by Flappy Bird, designed to explore database integration using SQL to store and manage player data.
-                </p>
-                <details>
-                    <summary>My Contributions</summary>
-                    <ul>
-                        <li>Highscore system</li>
-                    </ul>
-                </details>
-            </div>
-        </article>
-        <article class="card" data-category="programming">
-            <img src="images/BearBearWithMe.png" alt="Bear Bear with Me Title Screen">
-            <div class="card-info">
-                <span class="category">OpenGL, Visual Studio, 2D</span><h2>Bear Bear with Me</h2>
-                <p>
-                A 2D game developed using OpenGL and C++, where players control a bear and collect green apples while avoiding red ones.
-                </p>
-                <details>
-                    <summary>My Contributions</summary>
-                    <ul>
-                        <li>Main Menu screen and character design</li>
-                    </ul>
-                </details>
-            </div>
-        </article>
-        <article class="card" data-category="both">
-            <img src="images/WhatCanIDoForYourStomach.png" alt="What Can I Do for Your Stomach Title Screen">
-            <div class="card-info">
-                <span class="category">Unity, PC, 2D</span><h2>What Can I Do For Your Stomach</h2>
-                <p>
-                A restaurant management game where players gather ingredients in the morning, then cook meals and serve customers in the afternoon.
-                </p>
-                <details>
-                    <summary>My Contributions</summary>
-                    <ul>
-                        <li>Inventory, interaction and cooking system.</li>
-                        <li>Customers' AI behaviour system.</li>
-                        <li>Selected restaurant props assets and cooking animation</li>
-                    </ul>
-                </details>
-            </div>
-        </article>
-    </div>
-    <footer>Template design by <a href="https://templatesjungle.com/">TemplatesJungle</a></footer>
-  </main>
-  <script>
-        const buttons = document.querySelectorAll('[data-filter]');
-        const cards = document.querySelectorAll('.card');
+        </section>
+        <footer>Template design by <a href="https://templatesjungle.com/">TemplatesJungle</a></footer>
+    </main>
 
-        buttons.forEach(button => {
-          button.addEventListener('click', () => {
-            const filter = button.getAttribute('data-filter');
+    <dialog id="project-dialog" aria-labelledby="project-title">
+        <button type="button" id="close-project" aria-label="Close project details">×</button>
+        <div id="project-content"></div>
+    </dialog>
 
-            buttons.forEach(item => {
-              item.setAttribute('aria-pressed', String(item === button));
+    <template id="project-salty">
+        <h2 id="project-title">Salty</h2>
+        <p class="project-meta">Unreal Engine 5, PC, 3D</p>
+        <!-- Replace this video path with your gameplay video, or remove the video element. -->
+        <video controls playsinline preload="none" src="videos/salty.mp4"></video>
+        <p>
+            A 3D puzzle-platformer following Salty’s journey to become the perfect seasoning for a bowl of soup.
+            Rescue friends, solve puzzles, and dodge enemies along the way.
+        </p>
+        <h3>My Contributions</h3>
+        <ul>
+            <li>Game design and environments.</li>
+            <li>Character designs, models and animations</li>
+            <li>Selected props models and textures</li>
+        </ul>
+    </template>
+    <template id="project-busy-reef">
+        <h2 id="project-title">Busy Reef</h2>
+        <p class="project-meta">Unity, Mobile, 3D</p>
+        <!-- Replace this video path with your gameplay video, or remove the video element. -->
+        <video controls playsinline preload="none" src="videos/busy-reef.mp4"></video>
+        <p>
+            A 3D mobile endless runner where players are chased by a powerful ocean current while dodging sea creatures
+            with unique abilities.
+        </p>
+        <h3>My Contributions</h3>
+        <ul>
+            <li>Game visual development</li>
+            <li>3D models with Meshy AI.</li>
+            <li>Custom shaders and characters' textures</li>
+        </ul>
+    </template>
+    <template id="project-don-t-let-them-in">
+        <h2 id="project-title">Don't Let Them In</h2>
+        <p class="project-meta">Unity, PC, 3D</p>
+        <!-- Replace this video path with your gameplay video, or remove the video element. -->
+        <video controls playsinline preload="none" src="videos/don-t-let-them-in.mp4"></video>
+        <p>
+            A psychological horror game set in a hotel where players must distinguish guests from human-eating imposters,
+            repair electrical meters, and survive the night.
+        </p>
+        <h3>My Contributions</h3>
+        <ul>
+            <li>Imposters' AI behaviour system</li>
+            <li>Imposters' 3D models with Meshy AI</li>
+        </ul>
+    </template>
+    <template id="project-drafu-angpow-rush">
+        <h2 id="project-title">Drafu: Angpow Rush</h2>
+        <p class="project-meta">Unity, Mobile, 2D</p>
+        <!-- Replace this video path with your gameplay video, or remove the video element. -->
+        <video controls playsinline preload="none" src="videos/drafu-angpow-rush.mp4"></video>
+        <p>
+            A 2D mobile endless runner where Yang and Drafu collect magical angpows to restore Chinese New Year. Collect
+            angpows to unlock stages and story cutscenes leading to the defeat of Nian Shou.
+        </p>
+        <h3>My Contributions</h3>
+        <ul>
+            <li>Game design and visual development</li>
+            <li>Game assets and cutscences</li>
+        </ul>
+    </template>
+    <template id="project-escape-from-eternal-garden">
+        <h2 id="project-title">Escape From Eternal Garden</h2>
+        <p class="project-meta">Unity, PC, 3D</p>
+        <!-- Replace this video path with your gameplay video, or remove the video element. -->
+        <video controls playsinline preload="none" src="videos/escape-from-eternal-garden.mp4"></video>
+        <p>An atmospheric escape game where players must solve four puzzles before time runs out.</p>
+        <h3>My Contributions</h3>
+        <ul>
+            <li>Inventory, interaction &amp; time system</li>
+            <li>Flower arranging puzzle system</li>
+        </ul>
+    </template>
+    <template id="project-see-me-fly">
+        <h2 id="project-title">See Me Fly</h2>
+        <p class="project-meta">Unity, PC, 2D, PHP&amp;SQL</p>
+        <!-- Replace this video path with your gameplay video, or remove the video element. -->
+        <video controls playsinline preload="none" src="videos/see-me-fly.mp4"></video>
+        <p>A 2D game inspired by Flappy Bird, designed to explore database integration using SQL to store and manage player data.</p>
+        <h3>My Contributions</h3>
+        <ul>
+            <li>Highscore system</li>
+        </ul>
+    </template>
+    <template id="project-bear-bear-with-me">
+        <h2 id="project-title">Bear Bear with Me</h2>
+        <p class="project-meta">OpenGL, Visual Studio, 2D</p>
+        <!-- Replace this video path with your gameplay video, or remove the video element. -->
+        <video controls playsinline preload="none" src="videos/bear-bear-with-me.mp4"></video>
+        <p>A 2D game developed using OpenGL and C++, where players control a bear and collect green apples while avoiding red ones.</p>
+        <h3>My Contributions</h3>
+        <ul>
+            <li>Main Menu screen and character design</li>
+        </ul>
+    </template>
+    <template id="project-what-can-i-do-for-your-stomach">
+        <h2 id="project-title">What Can I Do For Your Stomach</h2>
+        <p class="project-meta">Unity, PC, 2D</p>
+        <!-- Replace this video path with your gameplay video, or remove the video element. -->
+        <video controls playsinline preload="none" src="videos/what-can-i-do-for-your-stomach.mp4"></video>
+        <p>A restaurant management game where players gather ingredients in the morning, then cook meals and serve customers in the afternoon.</p>
+        <h3>My Contributions</h3>
+        <ul>
+            <li>Inventory, interaction and cooking system.</li>
+            <li>Customers' AI behaviour system.</li>
+            <li>Selected restaurant props assets and cooking animation</li>
+        </ul>
+    </template>
+
+    <script>
+          (function () {
+            const dialog = document.getElementById('project-dialog');
+            const content = document.getElementById('project-content');
+            const closeButton = document.getElementById('close-project');
+
+            if (!(dialog instanceof HTMLDialogElement) ||
+                !content || !closeButton) return;
+
+            document.querySelectorAll('.project-card').forEach(function (card) {
+              card.addEventListener('click', function () {
+                const template = document.getElementById(
+                  'project-' + card.getAttribute('data-project')
+                );
+
+                if (!(template instanceof HTMLTemplateElement)) return;
+
+                content.replaceChildren(template.content.cloneNode(true));
+                dialog.showModal();
+              });
             });
 
-            cards.forEach(card => {
-              const category = card.getAttribute('data-category');
-
-              const show =
-                filter === 'all' ||
-                category === filter ||
-                (category === 'both' &&
-                  (filter === 'art' || filter === 'programming'));
-
-              card.toggleAttribute('hidden', !show);
+            closeButton.addEventListener('click', function () {
+              dialog.close();
             });
-          });
-        });
-  </script>
+
+            dialog.addEventListener('close', function () {
+              const video = content.querySelector('video');
+
+              if (video instanceof HTMLVideoElement) {
+                video.pause();
+              }
+
+              content.replaceChildren();
+            });
+          })();
+    </script>
 </body>
 </html>
